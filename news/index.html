@@ -231,6 +231,43 @@ title: News
     padding: 0.85rem 1rem;
   }
 }
+/* 공지사항 날짜 및 정렬 */
+.notice-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.notice-title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 날짜 공통 디자인 */
+.notice-date,
+.news-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.notice-date {
+  flex-shrink: 0;
+}
+
+/* 일반 게시글 날짜 하단 배치 */
+.news-card {
+  display: block;
+}
+
+.news-date {
+  display: block;
+  text-align: right;
+  margin-top: 0.65rem;
+}
 </style>
 
 <!-- 페이지 제목 -->
@@ -311,7 +348,15 @@ title: News
               <li>
                 <a class="notice-link"
                    href="{{ site.baseurl }}{{ post.url }}">
-                  {{ post.title | escape }}
+
+                  <span class="notice-title">
+                      {{ post.title | escape }}
+                  </span>
+                  
+                  <time class="notice-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">
+                    {{ post.date | date: "%Y.%m.%d" }}
+                  </time>
+            
                 </a>
               </li>
             {% endif %}
@@ -333,15 +378,6 @@ title: News
              class="news-card fade-up"
              data-category="{{ category | escape }}">
 
-            <div class="news-date-col">
-              <div class="news-day">
-                {{ post.date | date: "%d" }}
-              </div>
-              <div class="news-mon">
-                {{ post.date | date: "%b %Y" }}
-              </div>
-            </div>
-
             <div class="news-divider"></div>
 
             <div class="news-body">
@@ -358,6 +394,10 @@ title: News
                   {{ post.excerpt | strip_html | truncate: 80 | escape }}
                 </div>
               {% endif %}
+              
+              <time class="news-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">
+                {{ post.date | date: "%Y.%m.%d" }}
+              </time>
             </div>
           </a>
 
