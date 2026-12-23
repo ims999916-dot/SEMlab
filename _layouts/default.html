@@ -206,6 +206,56 @@ body {
   .mobile-menu a.active { color: var(--green-mid); font-weight: 700; }
   .mobile-menu a:last-child { border-bottom: none; }
 }
+/* 이메일 복사 버튼 및 알림 */
+.contact-copy {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.nav-links .contact-copy {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.nav-links .contact-copy:hover,
+.nav-links .contact-copy:focus-visible {
+  color: var(--green-dark);
+  background: var(--green-pale);
+}
+
+.mobile-menu .contact-copy {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.85rem 0.2rem;
+}
+
+.email-copy-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10002;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
 </style>
 </head>
 <body>
@@ -220,7 +270,14 @@ body {
       <li><a href="{{ site.baseurl }}/members/" {% if page.url contains 'members' %}class="active"{% endif %}>Members</a></li>
       <li><a href="{{ site.baseurl }}/news/" {% if page.url contains 'news' %}class="active"{% endif %}>News</a></li>
       <li><a href="{{ site.baseurl }}/gallery/" {% if page.url contains 'gallery' %}class="active"{% endif %}>Gallery</a></li>
-      <li><a href="mailto:2668602@pcu.ac.kr">Contact</a></li>
+      <li>
+        <button type="button" class="contact-copy"
+          onclick="copyEmail('chkim@pcu.ac.kr')"
+          title="chkim@pcu.ac.kr 이메일 복사"
+          aria-label="Contact: chkim@pcu.ac.kr 이메일 주소 복사">
+          Contact
+        </button>
+      </li>
     </ul>
     <button class="nav-hamburger" onclick="toggleMenu()" aria-label="메뉴">
       <span></span><span></span><span></span>
@@ -231,7 +288,11 @@ body {
     <a href="{{ site.baseurl }}/members/">Members</a>
     <a href="{{ site.baseurl }}/news/">News</a>
     <a href="{{ site.baseurl }}/gallery/">Gallery</a>
-    <a href="mailto:2668602@pcu.ac.kr">Contact</a>
+    <button type="button" class="contact-copy"
+      onclick="copyEmail('chkim@pcu.ac.kr')"
+      aria-label="Contact: chkim@pcu.ac.kr 이메일 주소 복사">
+      Contact · 이메일 복사
+    </button>
   </div>
 </nav>
 
@@ -240,8 +301,33 @@ body {
 <footer class="site-footer">
   &copy; 2025 SEMLAB — Smart Energy Mobility Laboratory
 </footer>
-
+<div class="email-copy-toast" id="emailCopyToast"
+  role="status" aria-live="polite" hidden>
+</div>
 <script>
+let emailCopyTimer;
+
+async function copyEmail(email) {
+  try {
+    await navigator.clipboard.writeText(email);
+  } catch (error) {
+    window.prompt('이메일 주소를 직접 복사해 주세요.', email);
+    return;
+  }
+
+  document.getElementById('mobileMenu').classList.remove('open');
+
+  const toast = document.getElementById('emailCopyToast');
+
+  clearTimeout(emailCopyTimer);
+  toast.hidden = false;
+  toast.textContent = email + ' 이메일 주소가 복사되었습니다.';
+
+  emailCopyTimer = setTimeout(function () {
+    toast.hidden = true;
+    toast.textContent = '';
+  }, 3000);
+}  
 function toggleMenu() {
   document.getElementById('mobileMenu').classList.toggle('open');
   document.querySelectorAll('#mobileMenu a').forEach(function(link) {
