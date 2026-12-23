@@ -10,11 +10,30 @@ public_folder: "/SEMlab/assets/images"
 
 collections:
   - name: "posts"
-    label: "소식 & 공지"
+    label: "소식 & 공지 (전체)"
     folder: "_posts"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
+    summary: &post_summary "[{{category}}] {{date | date('YYYY.MM.DD')}} · {{title}}"
+    sortable_fields: &post_sortable_fields
+      - field: "date"
+        label: "게시글 날짜"
+        default_sort: desc
+      - field: "title"
+        label: "제목"
+      - field: "commit_date"
+        label: "최근 수정일"
+    view_groups: &post_view_groups
+      - label: "연도별"
+        field: "date"
+        pattern: '^\d{4}'
+      - label: "월별"
+        field: "date"
+        pattern: '^\d{4}-\d{2}'
+      - label: "일자별"
+        field: "date"
+        pattern: '^\d{4}-\d{2}-\d{2}'
+    fields: &post_fields
       - { label: "제목", name: "title", widget: "string" }
       - { label: "날짜", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
       - label: "카테고리"
@@ -33,7 +52,51 @@ collections:
           widget: "image"
           media_folder: "/assets/images/gallery"
           public_folder: "/SEMlab/assets/images/gallery"      
+  # 카테고리별 게시글 분류
+  - name: "posts_notice"
+    label: "공지"
+    folder: "_posts"
+    filter: { field: "category", value: "공지" }
+    create: false
+    delete: false
+    summary: *post_summary
+    sortable_fields: *post_sortable_fields
+    view_groups: *post_view_groups
+    fields: *post_fields
 
+  - name: "posts_activity"
+    label: "활동"
+    folder: "_posts"
+    filter: { field: "category", value: "활동" }
+    create: false
+    delete: false
+    summary: *post_summary
+    sortable_fields: *post_sortable_fields
+    view_groups: *post_view_groups
+    fields: *post_fields
+
+  - name: "posts_award"
+    label: "수상"
+    folder: "_posts"
+    filter: { field: "category", value: "수상" }
+    create: false
+    delete: false
+    summary: *post_summary
+    sortable_fields: *post_sortable_fields
+    view_groups: *post_view_groups
+    fields: *post_fields
+
+  - name: "posts_other"
+    label: "기타"
+    folder: "_posts"
+    filter: { field: "category", value: "기타" }
+    create: false
+    delete: false
+    summary: *post_summary
+    sortable_fields: *post_sortable_fields
+    view_groups: *post_view_groups
+    fields: *post_fields
+    
   - name: "members"
     label: "멤버"
     folder: "_members"
