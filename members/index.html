@@ -148,6 +148,38 @@ title: Members
   </div>
   {% endif %}
 
+  {% assign alumni = sorted_members | where: "role", "졸업생" %}
+  {% if alumni.size > 0 %}
+  <div class="role-section fade-up">
+    <div class="role-title">Alumni</div>
+    <div class="members-grid">
+      {% for member in alumni %}
+      <a href="{{ site.baseurl }}{{ member.url }}" class="member-card">
+        <div class="member-photo-wrap">
+          {% if member.photo %}
+            {% if member.photo contains '/' %}
+              <img src="{{ member.photo }}" alt="{{ member.name }}">
+            {% else %}
+              <img src="{{ site.baseurl }}/assets/images/members/{{ member.photo }}" alt="{{ member.name }}">
+            {% endif %}
+          {% else %}
+            <div class="member-initial">{{ member.name | slice: 0 }}</div>
+          {% endif %}
+        </div>
+        <div class="member-info">
+          <div class="member-name">{{ member.name }}</div>
+          <div class="member-role-tag">{{ member.role }}</div>
+          {% if member.degree %}<div class="member-meta">{{ member.degree }}</div>{% endif %}
+          {% if member.research %}<div class="member-research">{{ member.research }}</div>{% endif %}
+          {% if member.email %}<div class="member-meta">✉ <span>{{ member.email }}</span></div>{% endif %}
+          <div class="view-more">상세 보기 →</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  
   {% if sorted_members.size == 0 %}
   <div class="empty-state">아직 등록된 멤버가 없습니다.</div>
   {% endif %}
