@@ -271,12 +271,10 @@ body {
       <li><a href="{{ site.baseurl }}/news/" {% if page.url contains 'news' %}class="active"{% endif %}>News</a></li>
       <li><a href="{{ site.baseurl }}/gallery/" {% if page.url contains 'gallery' %}class="active"{% endif %}>Gallery</a></li>
       <li>
-        <button type="button" class="contact-copy"
-          onclick="copyEmail('chkim@pcu.ac.kr')"
-          title="chkim@pcu.ac.kr 이메일 복사"
-          aria-label="Contact: chkim@pcu.ac.kr 이메일 주소 복사">
+        <a href="{{ site.baseurl }}/contact/"
+           {% if page.url contains 'contact' %}class="active"{% endif %}>
           Contact
-        </button>
+        </a>
       </li>
     </ul>
     <button class="nav-hamburger" onclick="toggleMenu()" aria-label="메뉴">
@@ -288,11 +286,10 @@ body {
     <a href="{{ site.baseurl }}/members/">Members</a>
     <a href="{{ site.baseurl }}/news/">News</a>
     <a href="{{ site.baseurl }}/gallery/">Gallery</a>
-    <button type="button" class="contact-copy"
-      onclick="copyEmail('chkim@pcu.ac.kr')"
-      aria-label="Contact: chkim@pcu.ac.kr 이메일 주소 복사">
-      Contact · 이메일 복사
-    </button>
+    <a href="{{ site.baseurl }}/contact/"
+       {% if page.url contains 'contact' %}class="active"{% endif %}>
+      Contact
+    </a>
   </div>
 </nav>
 
