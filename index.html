@@ -388,6 +388,20 @@ title: Home
   .partner-logo {max-width: 120px;height: 40px;}
   .partner-name {font-size: 0.72rem;}
 }
+.hero-email-copy {
+  font: inherit;
+  color: inherit;
+  padding: 0.1rem 0.45rem;
+  margin-left: 0.4rem;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hero-email-copy:hover {
+  background: rgba(255,255,255,0.12);
+}
 </style>
 
 <!-- 학부연구생 모집 팝업 -->
@@ -407,7 +421,10 @@ title: Home
         <div class="popup-row"><span class="popup-label">위치</span><span class="popup-val">자연과학관 J105호</span></div>
       </div>
       <div class="popup-btns">
-        <a href="mailto:2668602@pcu.ac.kr" class="popup-btn primary">이메일로 지원하기</a>
+        <button type="button" class="popup-btn primary"
+          onclick="copyEmail('chkim@pcu.ac.kr')">
+          지원 이메일 복사
+        </button>
         <button class="popup-btn secondary" onclick="closePopup()">나중에 보기</button>
       </div>
       <label class="popup-no-show">
@@ -436,7 +453,15 @@ title: Home
   <div class="hero-footer">
     <div class="hero-stat"><div class="s-label">연구 분야</div><div class="s-val">신재생 에너지 · AI 모빌리티</div></div>
     <div class="hero-stat"><div class="s-label">위치</div><div class="s-val">자연과학관 J105호</div></div>
-    <div class="hero-stat"><div class="s-label">연락처</div><div class="s-val">2668602@pcu.ac.kr</div></div>
+    <div class="hero-stat">
+      <div class="s-label">연락처</div>
+      <div class="s-val">
+        chkim@pcu.ac.kr<button type="button"
+          class="hero-email-copy"
+          onclick="copyEmail('chkim@pcu.ac.kr')"
+          aria-label="연락처 chkim@pcu.ac.kr 복사">복사</button>
+      </div>
+    </div>
   </div>
 </div>
 
