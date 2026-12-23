@@ -1,0 +1,233 @@
+---
+layout: default
+title: Contact
+---
+<style>
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.contact-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.contact-heading {
+  padding: 1.1rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-map {
+  width: 100%;
+  height: 360px;
+  display: block;
+  border: 0;
+  background: var(--green-pale);
+}
+
+.contact-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--green-light);
+  border-radius: 8px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.contact-action:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+.contact-action:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.contact-info {
+  padding: 0 1.25rem;
+}
+
+.contact-info-row {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-info-row:last-child {
+  border-bottom: 0;
+}
+
+.contact-info-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green-mid);
+  margin-bottom: 0.35rem;
+}
+
+.contact-info-value {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.contact-room {
+  display: block;
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+
+.contact-hours {
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green-dark);
+}
+
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 모바일 화면 */
+@media (max-width: 720px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-map {
+    height: 300px;
+  }
+}
+</style>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-label">Contact</div>
+    <h1>연구실 방문 안내</h1>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="contact-layout">
+
+    <!-- 왼쪽 구글 지도 -->
+    <section class="contact-card"
+             aria-labelledby="contactMapHeading">
+
+      <h2 class="contact-heading" id="contactMapHeading">
+        연구실 위치
+      </h2>
+
+      <iframe
+        class="contact-map"
+        title="배재대학교 자연과학관 위치 지도"
+        src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x35654d3d7b1a0c6d%3A0xd925b78312d5d334!2z67Cw7J6s64yAIOyekOyXsOqzvO2Vmeq0gA!5e0!3m2!1sko!2skr!4v1798010028777!5m2!1sko!2skr"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+
+      <div class="contact-map-actions">
+
+        <a class="contact-action"
+           href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B0%B0%EC%9E%AC%EB%8C%80%20%EC%9E%90%EC%97%B0%EA%B3%BC%ED%95%99%EA%B4%80&amp;query_place_id=ChIJbQwaez1NZTURNNPVEoO3Jdk"
+           target="_blank"
+           rel="noopener noreferrer">
+          Google 지도에서 열기
+        </a>
+
+        <a class="contact-action"
+           href="https://www.pcu.ac.kr/kor/37/campusGuide"
+           target="_blank"
+           rel="noopener noreferrer">
+          캠퍼스 안내도 (21번 J관)
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 오른쪽 방문 및 연락처 -->
+    <section class="contact-card"
+             aria-labelledby="contactInfoHeading">
+
+      <h2 class="contact-heading" id="contactInfoHeading">
+        방문 및 연락처
+      </h2>
+
+      <div class="contact-info">
+
+        <div class="contact-info-row">
+          <div class="contact-info-label">주소</div>
+
+          <address class="contact-info-value">
+            대전광역시 서구 배재로 155-40<br>
+            배재대학교 자연과학관(J관)
+
+            <span class="contact-room">
+              1층 J105호 · SEMLAB
+            </span>
+          </address>
+        </div>
+
+        <div class="contact-info-row">
+          <div class="contact-info-label">
+            방문 시간
+          </div>
+
+          <div class="contact-hours">
+            09:00 ~ 17:00
+          </div>
+        </div>
+
+        <div class="contact-info-row">
+          <div class="contact-info-label">
+            문의 및 지원 이메일
+          </div>
+
+          <div class="contact-email-row">
+
+            <span class="contact-info-value">
+              chkim@pcu.ac.kr
+            </span>
+
+            <button type="button"
+                    class="contact-action"
+                    onclick="copyEmail('chkim@pcu.ac.kr')"
+                    aria-label="chkim@pcu.ac.kr 이메일 주소 복사">
+              복사
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>
