@@ -402,6 +402,96 @@ title: Home
 .hero-email-copy:hover {
   background: rgba(255,255,255,0.12);
 }
+/* 협력 업체 자동 순환 슬라이더 */
+.partners-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+
+.partners-grid.is-looping {
+  scrollbar-width: none;
+}
+
+.partners-grid.is-looping::-webkit-scrollbar {
+  display: none;
+}
+
+.partners-grid:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.partners-grid .partner-card[hidden] {
+  display: none;
+}
+
+.partner-card {
+  flex: 0 0 235px;
+}
+
+.partner-logo {
+  max-width: 180px;
+}
+
+/* 슬라이더 조작 버튼 */
+.partners-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.partners-controls[hidden] {
+  display: none;
+}
+
+.partners-controls button {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.partners-controls button:hover {
+  background: var(--green-pale);
+  border-color: var(--green-light);
+}
+
+.partners-controls button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 640px) {
+  .partners-grid {
+    gap: 0.75rem;
+  }
+
+  .partner-card {
+    flex-basis: 175px;
+    height: 105px;
+    padding: 1rem 0.6rem;
+  }
+
+  .partner-logo {
+    max-width: 145px;
+    height: 40px;
+  }
+}
 </style>
 
 <!-- 학부연구생 모집 팝업 -->
@@ -599,7 +689,11 @@ title: Home
   <div class="home-section-inner">
     <div class="s-label-tag fade-up">Partners</div>
     <h2 class="s-title fade-up">협력 업체 및 기관</h2>
-    <div class="partners-grid fade-up">
+    <div class="partners-grid fade-up"
+         id="partnersSlider"
+         role="region"
+         aria-label="협력 업체 및 기관 목록"
+         tabindex="0">
 
       <!-- DY이노베이트 -->
       <a href="https://www.dy.co.kr/kr/dy" target="_blank" rel="noopener" class="partner-card">
@@ -648,6 +742,12 @@ title: Home
         <img src="{{ site.baseurl }}/assets/images/KRRI.png" alt="한국철도기술연구원" class="partner-logo">
         <div class="partner-name">한국철도기술연구원</div>
       </a>
+
+      <!-- KE System Automation -->
+    <a href="http://kesystem.co.kr/" target="_blank" rel="noopener" class="partner-card">
+      <img src="{{ site.baseurl }}/assets/images/KE_Automation.png" alt="KE System Automation" class="partner-logo">
+      <div class="partner-name">KE System Automation</div>
+    </a>
       
       <!--
         협약업체 추가 방법:
@@ -662,6 +762,22 @@ title: Home
       -->
 
     </div>
+  </div>
+</div>
+    </div>
+
+    <div class="partners-controls" id="partnersControls" hidden>
+      <button type="button" data-partner-prev
+              aria-label="이전 협력 업체">‹</button>
+
+      <button type="button" data-partner-toggle>
+        자동 회전 정지
+      </button>
+
+      <button type="button" data-partner-next
+              aria-label="다음 협력 업체">›</button>
+    </div>
+
   </div>
 </div>
 
@@ -700,4 +816,185 @@ window.addEventListener('load', function() {
     setTimeout(openPopup, 1000);
   }
 });
+<script>
+// 협력 업체 로고 자동 순환
+(function () {
+  const slider = document.getElementById('partnersSlider');
+  const controls = document.getElementById('partnersControls');
+
+  if (!slider || !controls) return;
+
+  const cards = Array.from(slider.children)
+    .filter(card => card.classList.contains('partner-card'));
+
+  if (cards.length < 2) return;
+
+  // 무한 순환을 위한 카드 자동 복제
+  const clones = cards.map(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.tabIndex = -1;
+    clone.hidden = true;
+    slider.appendChild(clone);
+    return clone;
+  });
+
+  const toggle = controls.querySelector('[data-partner-toggle]');
+
+  const motionPreference = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  let autoplay = !motionPreference.matches;
+  let cycleWidth = 0;
+  let position = 0;
+  let lastFrame = 0;
+  let holdUntil = 0;
+  let hovering = false;
+  let focused = false;
+  let dragging = false;
+  let inView = true;
+
+  function updateToggle() {
+    toggle.textContent = autoplay
+      ? '자동 회전 정지'
+      : '자동 회전 시작';
+  }
+
+  function refresh() {
+    const first = cards[0].getBoundingClientRect();
+    const last = cards[cards.length - 1].getBoundingClientRect();
+
+    const needsLoop =
+      last.right - first.left > slider.clientWidth + 1;
+
+    clones.forEach(clone => {
+      clone.hidden = !needsLoop;
+    });
+
+    slider.classList.toggle('is-looping', needsLoop);
+    controls.hidden = !needsLoop;
+
+    cycleWidth = needsLoop
+      ? clones[0].getBoundingClientRect().left
+        - cards[0].getBoundingClientRect().left
+      : 0;
+
+    position = cycleWidth > 0
+      ? slider.scrollLeft % cycleWidth
+      : 0;
+
+    slider.scrollLeft = position;
+  }
+
+  function move(direction) {
+    if (cycleWidth <= 0) return;
+
+    holdUntil = performance.now() + 2500;
+
+    const cardStep =
+      cards[1].getBoundingClientRect().left
+      - cards[0].getBoundingClientRect().left;
+
+    position = (
+      (slider.scrollLeft + direction * cardStep) % cycleWidth
+      + cycleWidth
+    ) % cycleWidth;
+
+    slider.scrollLeft = position;
+  }
+
+  controls.querySelector('[data-partner-prev]')
+    .addEventListener('click', () => move(-1));
+
+  controls.querySelector('[data-partner-next]')
+    .addEventListener('click', () => move(1));
+
+  toggle.addEventListener('click', () => {
+    autoplay = !autoplay;
+    updateToggle();
+  });
+
+  // 마우스 및 키보드 조작 중 일시 정지
+  slider.addEventListener('mouseenter', () => {
+    hovering = true;
+  });
+
+  slider.addEventListener('mouseleave', () => {
+    hovering = false;
+  });
+
+  slider.addEventListener('focusin', () => {
+    focused = true;
+  });
+
+  slider.addEventListener('focusout', event => {
+    focused = slider.contains(event.relatedTarget);
+  });
+
+  // 모바일 터치 조작
+  slider.addEventListener('pointerdown', () => {
+    dragging = true;
+  });
+
+  function endDrag() {
+    if (dragging) {
+      holdUntil = performance.now() + 2500;
+    }
+    dragging = false;
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('resize', refresh);
+
+  motionPreference.addEventListener('change', event => {
+    if (event.matches) {
+      autoplay = false;
+      updateToggle();
+    }
+  });
+
+  // 화면에 보이는 동안에만 자동 순환
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+    });
+
+    observer.observe(slider);
+  }
+
+  function animate(now) {
+    const delta = lastFrame
+      ? Math.min(now - lastFrame, 50)
+      : 0;
+
+    lastFrame = now;
+
+    if (
+      autoplay &&
+      inView &&
+      !document.hidden &&
+      !hovering &&
+      !focused &&
+      !dragging &&
+      now >= holdUntil &&
+      cycleWidth > 0
+    ) {
+      position = (
+        position + 45 * delta / 1000
+      ) % cycleWidth;
+
+      slider.scrollLeft = position;
+    } else {
+      position = slider.scrollLeft;
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  updateToggle();
+  refresh();
+  requestAnimationFrame(animate);
+})();
 </script>
